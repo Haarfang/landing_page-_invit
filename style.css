@@ -187,7 +187,7 @@ input {
         serif;
 
     font-size:
-        clamp(38px, 10vw, 54px);
+        clamp(50px, 1020vw, 64px);
 
     line-height: .93;
 
