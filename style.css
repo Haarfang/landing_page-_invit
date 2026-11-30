@@ -178,6 +178,25 @@ input {
 /* =========================================================
    ACCUEIL
 ========================================================= */
+.intro-content h1 {
+    margin: 0;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(38px, 10vw, 54px);
+
+    line-height: .93;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    color: #711f17;
+}
 
 .intro-layout {
     display: grid;
