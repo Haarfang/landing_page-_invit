@@ -1038,3 +1038,32 @@ input {
     }
 
 }
+
+
+/* Accueil : titre plus discret sur smartphone uniquement. */
+@media (max-width: 599px) {
+    #intro .intro-content h1 {
+        font-size: clamp(28px, 8vw, 34px);
+    }
+}
+
+/* Léger frémissement du bouton d'acceptation avant la page suivante. */
+.attendance-image-button.attendance-vibrate {
+    animation: attendanceVibrate 420ms ease-in-out 1;
+}
+
+@keyframes attendanceVibrate {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    15% { transform: translateX(-3px) rotate(-0.9deg); }
+    30% { transform: translateX(3px) rotate(0.9deg); }
+    45% { transform: translateX(-2px) rotate(-0.6deg); }
+    60% { transform: translateX(2px) rotate(0.6deg); }
+    75% { transform: translateX(-1px) rotate(-0.3deg); }
+    90% { transform: translateX(1px) rotate(0.3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .attendance-image-button.attendance-vibrate {
+        animation: none;
+    }
+}
