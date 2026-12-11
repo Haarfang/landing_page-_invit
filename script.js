@@ -109,6 +109,7 @@ let currentQuestion = 0;
 let answers = [];
 let declined = false;
 let sending = false;
+let attendanceTransitioning = false;
 
 
 const intro =
@@ -168,6 +169,33 @@ function showScreen(target) {
 
 
 function chooseAttendance(choice) {
+
+    if (attendanceTransitioning) return;
+
+    // La vibration se joue uniquement pour le bouton « Avec joie ».
+    if (choice === "oui" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+        const button = document.getElementById("accept-invitation");
+
+        if (button) {
+            attendanceTransitioning = true;
+            button.classList.add("attendance-vibrate");
+
+            window.setTimeout(() => {
+                button.classList.remove("attendance-vibrate");
+                startAttendance(choice);
+                attendanceTransitioning = false;
+            }, 420);
+
+            return;
+        }
+    }
+
+    startAttendance(choice);
+}
+
+function startAttendance(choice) {
 
     answers = [];
 
